@@ -101,7 +101,7 @@ end
 subj_stims.imgs = imgs;
 subj_stims.names = names;
 filename = [subjID '_images.mat'];
-save(['./data' filesep filename], 'subj_stims');
+save(['./subj_imgs' filesep filename], 'subj_stims');
 
 end
 

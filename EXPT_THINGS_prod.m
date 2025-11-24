@@ -4,7 +4,7 @@
 %
 % Inputs:
 %   -subjID:  string of subject ID (eg. 'subj01')
-%   -run:     for naming purposes
+%   -run:     for image selection+
 %   -passive: 1 for first two runs, 0 for others
 % 
 % Outputs: 
@@ -72,11 +72,12 @@ for tnum = 1:24
 end
 
 %load images
-if ~exist([DATA_DIR filesep subjID '_images.mat'],'file')
+IMG_DIR = fullfile(pwd, 'subj_imgs');
+if ~exist([IMG_DIR filesep subjID '_images.mat'],'file')
     fprintf('Making subj stim order...')
     make_subj_order(subjID);
 end
-imgs_all = load([DATA_DIR filesep subjID '_images.mat']);
+imgs_all = load([IMG_DIR filesep subjID '_images.mat']);
 imgs_data = imgs_all.subj_stims.imgs;
 imgs_names = imgs_all.subj_stims.names;
 
